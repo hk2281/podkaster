@@ -6,14 +6,19 @@ function showStatus(message, type) {
     status.className = `status ${type}`;
 }
 
-function copyToClipboard(elementId) {
+async function copyToClipboard(elementId) {
     const input = document.getElementById(elementId);
-    navigator.clipboard.writeText(input.value).then(() => {
+    try {
+        await navigator.clipboard.writeText(input.value);
         const btn = input.nextElementSibling;
         const original = btn.textContent;
         btn.textContent = '✅';
         setTimeout(() => btn.textContent = original, 2000);
-    });
+    } catch {
+        // Если браузер запретил — просто выделяем текст
+        input.select();
+        input.setSelectionRange(0, 9999); // для мобильных
+    }
 }
 
 // ── Главная функция ──
@@ -21,7 +26,6 @@ function copyToClipboard(elementId) {
 async function getStream() {
     const urlInput = document.getElementById('urlInput');
     const btn = document.getElementById('streamBtn');
-    const status = document.getElementById('status');
     const result = document.getElementById('result');
 
     const url = urlInput.value.trim();
@@ -56,7 +60,18 @@ async function getStream() {
         document.getElementById('proxyUrl').value = proxyUrl;
 
         result.classList.remove('hidden');
-        showStatus('✅ Готово! Скопируй ссылку и вставь в VLC', 'success');
+
+        // Пробуем автокопирование — если не разрешено просто пропускаем
+        try {
+            await navigator.clipboard.writeText(data.stream_url);
+            showStatus('✅ Готово! Прямая ссылка скопирована в буфер', 'success');
+            const copyBtn = document.querySelector('#streamUrl + button');
+            copyBtn.textContent = '✅';
+            setTimeout(() => copyBtn.textContent = '📋', 2000);
+        } catch {
+            // HTTP / ограничения браузера — просто показываем результат
+            showStatus('✅ Готово! Нажми 📋 чтобы скопировать ссылку', 'success');
+        }
 
     } catch (err) {
         showStatus(`❌ Ошибка: ${err.message}`, 'error');
