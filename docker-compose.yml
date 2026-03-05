@@ -1,5 +1,6 @@
 services:
   web:
+    image: hk2281/podkaster:latest
     build: .
     ports:
       - "8000:8000"
