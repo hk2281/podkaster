@@ -1,0 +1,11 @@
+[project]
+name = "podkaster"
+version = "0.1.0"
+description = "YouTube to MP3 converter"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "yt-dlp",
+    "aiofiles",
+]
