@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube → MP3</title>
+    <title>Podkaster 🎙️</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="container">
-        <h1>🎵 YouTube → MP3</h1>
-        <p class="subtitle">Вставь ссылку на видео и скачай в MP3</p>
+        <h1>🎙️ Podkaster</h1>
+        <p class="subtitle">Получи ссылку на аудио и слушай в VLC с заблокированным экраном</p>
 
         <div class="input-group">
             <input
@@ -17,10 +17,34 @@
                 id="urlInput"
                 placeholder="https://www.youtube.com/watch?v=..."
             />
-            <button id="downloadBtn" onclick="downloadMp3()">Скачать</button>
+            <button id="streamBtn" onclick="getStream()">Получить</button>
         </div>
 
         <div id="status" class="status hidden"></div>
+
+        <div id="result" class="result hidden">
+            <h3 id="videoTitle" class="video-title"></h3>
+
+            <div class="url-block">
+                <label>🔗 Прямая ссылка (может истечь через ~6 часов)</label>
+                <div class="url-row">
+                    <input type="text" id="streamUrl" readonly />
+                    <button onclick="copyToClipboard('streamUrl')">📋</button>
+                </div>
+            </div>
+
+            <div class="url-block">
+                <label>🔄 Прокси ссылка через сервер (стабильная)</label>
+                <div class="url-row">
+                    <input type="text" id="proxyUrl" readonly />
+                    <button onclick="copyToClipboard('proxyUrl')">📋</button>
+                </div>
+            </div>
+
+            <p class="hint">
+                💡 Скопируй ссылку → открой VLC на iPhone → Network → Open Network Stream → вставь
+            </p>
+        </div>
     </div>
 
     <script src="/static/script.js"></script>

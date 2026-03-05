@@ -1,7 +1,28 @@
-async function downloadMp3() {
-    const urlInput = document.getElementById('urlInput');
-    const btn = document.getElementById('downloadBtn');
+// ── Вспомогательные функции ──
+
+function showStatus(message, type) {
     const status = document.getElementById('status');
+    status.textContent = message;
+    status.className = `status ${type}`;
+}
+
+function copyToClipboard(elementId) {
+    const input = document.getElementById(elementId);
+    navigator.clipboard.writeText(input.value).then(() => {
+        const btn = input.nextElementSibling;
+        const original = btn.textContent;
+        btn.textContent = '✅';
+        setTimeout(() => btn.textContent = original, 2000);
+    });
+}
+
+// ── Главная функция ──
+
+async function getStream() {
+    const urlInput = document.getElementById('urlInput');
+    const btn = document.getElementById('streamBtn');
+    const status = document.getElementById('status');
+    const result = document.getElementById('result');
 
     const url = urlInput.value.trim();
 
@@ -11,10 +32,11 @@ async function downloadMp3() {
     }
 
     btn.disabled = true;
-    showStatus('⏳ Скачиваю и конвертирую... Подожди немного', 'loading');
+    result.classList.add('hidden');
+    showStatus('⏳ Получаю ссылку на аудио...', 'loading');
 
     try {
-        const response = await fetch('/download', {
+        const response = await fetch('/get-stream-url', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ url }),
@@ -25,17 +47,16 @@ async function downloadMp3() {
             throw new Error(err.detail || 'Что-то пошло не так');
         }
 
-        // Получаем файл и сразу скачиваем
-        const blob = await response.blob();
-        const downloadUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = downloadUrl;
-        a.download = 'audio.mp3';
-        a.click();
-        URL.revokeObjectURL(downloadUrl);
+        const data = await response.json();
 
-        showStatus('✅ Готово! Файл скачан', 'success');
-        urlInput.value = '';
+        document.getElementById('videoTitle').textContent = data.title;
+        document.getElementById('streamUrl').value = data.stream_url;
+
+        const proxyUrl = `${window.location.origin}/stream?url=${encodeURIComponent(url)}`;
+        document.getElementById('proxyUrl').value = proxyUrl;
+
+        result.classList.remove('hidden');
+        showStatus('✅ Готово! Скопируй ссылку и вставь в VLC', 'success');
 
     } catch (err) {
         showStatus(`❌ Ошибка: ${err.message}`, 'error');
@@ -44,13 +65,7 @@ async function downloadMp3() {
     }
 }
 
-function showStatus(message, type) {
-    const status = document.getElementById('status');
-    status.textContent = message;
-    status.className = `status ${type}`;
-}
-
-// Скачать по Enter
+// ── Enter для отправки ──
 document.getElementById('urlInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') downloadMp3();
+    if (e.key === 'Enter') getStream();
 });

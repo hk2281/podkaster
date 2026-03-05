@@ -1,7 +1,7 @@
 <!-- gitnexus:start -->
 # GitNexus MCP
 
-This project is indexed by GitNexus as **podkaster** (19 symbols, 19 relationships, 0 execution flows).
+This project is indexed by GitNexus as **podkaster** (23 symbols, 22 relationships, 0 execution flows).
 
 ## Always Start Here
 

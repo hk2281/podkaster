@@ -16,20 +16,21 @@ body {
 
 .container {
     width: 100%;
-    max-width: 560px;
+    max-width: 600px;  /* было 560px, увеличил под новый контент */
     padding: 40px 24px;
-    text-align: center;
 }
 
 h1 {
     font-size: 2rem;
     margin-bottom: 8px;
+    text-align: center;
 }
 
 .subtitle {
     color: #888;
     margin-bottom: 32px;
     font-size: 0.95rem;
+    text-align: center;
 }
 
 .input-group {
@@ -37,7 +38,8 @@ h1 {
     gap: 8px;
 }
 
-input {
+/* ── Инпуты ── */
+input[type="text"] {
     flex: 1;
     padding: 12px 16px;
     background: #1a1a1a;
@@ -49,10 +51,17 @@ input {
     transition: border-color 0.2s;
 }
 
-input:focus {
+input[type="text"]:focus {
     border-color: #ff4444;
 }
 
+input[readonly] {
+    color: #aaa;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* ── Кнопки ── */
 button {
     padding: 12px 24px;
     background: #ff4444;
@@ -66,15 +75,10 @@ button {
     white-space: nowrap;
 }
 
-button:hover {
-    background: #cc0000;
-}
+button:hover { background: #cc0000; }
+button:disabled { background: #555; cursor: not-allowed; }
 
-button:disabled {
-    background: #555;
-    cursor: not-allowed;
-}
-
+/* ── Статус ── */
 .status {
     margin-top: 24px;
     padding: 12px 16px;
@@ -82,9 +86,7 @@ button:disabled {
     font-size: 0.9rem;
 }
 
-.status.hidden {
-    display: none;
-}
+.status.hidden { display: none; }
 
 .status.loading {
     background: #1a1a2e;
@@ -102,4 +104,55 @@ button:disabled {
     background: #0a2a0a;
     border: 1px solid #44ff44;
     color: #66ff66;
+}
+
+/* ── Блок результата ── */
+.result {
+    margin-top: 24px;
+}
+
+.result.hidden { display: none; }
+
+.video-title {
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* ── Блок с URL ── */
+.url-block {
+    margin-bottom: 16px;
+}
+
+.url-block label {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.url-row {
+    display: flex;
+    gap: 8px;
+}
+
+.url-row button {
+    padding: 12px 16px;
+    font-size: 1rem;
+}
+
+/* ── Подсказка ── */
+.hint {
+    margin-top: 20px;
+    padding: 12px 16px;
+    background: #1a1a2e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #aaa;
+    line-height: 1.6;
 }
